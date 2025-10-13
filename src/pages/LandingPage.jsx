@@ -142,21 +142,41 @@ const Header = () => {
 
 const TrustedBy = () => {
   return (
-    <section className="w-full py-20 bg-white text-center">
+    <section className={`${headerStyles.trustedByContainer} w-full text-center`}>
       {/* Small subtitle */}
-      <div className="flex items-center justify-center gap-3 mb-2">
-        <span className="block w-6 h-[1.5px] bg-gray-500"></span>
-        <span className="text-gray-700 text-sm font-medium">Trusted By</span>
-        <span className="block w-6 h-[1.5px] bg-gray-500"></span>
+      <div className="flex items-center justify-center gap-3">
+        <span className="block w-6 h-[1.5px]">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_42)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_42" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+        </span>
+        <span className={`${headerStyles.trustedByText}`}>Trusted By</span>
+        <span className="block w-6 h-[1.5px]">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_44)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_44" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+        </span>
       </div>
 
       {/* Main heading */}
-      <h2 className="text-3xl font-bold text-gray-900 mb-12">
+      <h2 className={`${headerStyles.trustedHeading} mb-2`}>
         Trusted by Leaders
       </h2>
 
       {/* Company names */}
-      <div className="flex flex-wrap justify-center items-center gap-12 text-gray-500 font-semibold tracking-wide text-lg">
+      <div className={` ${headerStyles.trustedCompanies} flex flex-wrap items-center justify-between tracking-wide`}>
         <p className="hover:text-gray-700 transition-colors">Top Consulting Firm</p>
         <p className="hover:text-gray-700 transition-colors">Healthcare Partner</p>
         <p className="hover:text-gray-700 transition-colors">Financial Advisory Group</p>
@@ -190,49 +210,80 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="w-full bg-gray-50 py-20 px-6 md:px-16">
-      <div className="max-w-6xl mx-auto">
+    <section className={headerStyles.HowItWorksContainer}>
+      <div className="w-full">
         {/* Small subtitle */}
-        <div className="flex items-center justify-center gap-3 mb-2">
-          <span className="block w-6 h-[1.5px] bg-gray-500"></span>
-          <span className="text-gray-700 text-sm font-medium">3 Steps</span>
-          <span className="block w-6 h-[1.5px] bg-gray-500"></span>
+        <div className="flex items-center justify-start gap-3 mb-2">
+          <span className="block w-6 h-[1.5px] ">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_99)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_99" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+          </span>
+          <span className={headerStyles.trustedByText}>3 Steps</span>
+          <span className="block w-6 h-[1.5px] ">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_101)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_101" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+          </span>
         </div>
 
         {/* Main title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">
+        <h2 className={`${headerStyles.trustedHeading} text-left mb-7.5`}>
           How Consulting Firms Deliver Workknowledge
         </h2>
 
         {/* Image */}
-        <div className="flex justify-center mb-14">
+        <div className="flex justify-center mb-7.5">
           <img
             src={howItWorks} 
             alt="How Consulting Firms Deliver Workknowledge"
-            className="rounded-2xl shadow-md w-full max-w-5xl object-cover"
+            className="rounded-2xl shadow-md w-full object-cover object-bottom aspect-[1/.3152]"
           />
         </div>
 
         {/* Steps Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+        <div className={`${headerStyles.threeSteps} grid grid-cols-1 md:grid-cols-3 text-center md:text-left`}>
           {steps.map((step, index) => (
-            <div key={index} className="flex flex-col items-center md:items-start">
-              <span className="text-3xl font-bold text-blue-900 mb-2">
+            <div key={index} className="flex flex-col justify-between items-center md:items-start">
+              <span className={headerStyles.stepTitle}>
                 {step.number}
               </span>
               <h3 className="text-lg font-semibold text-gray-900 mb-3">
                 {step.title}
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed max-w-xs mx-auto md:mx-0">
+              <p className={headerStyles.stepDescription}>
                 {step.description}
               </p>
               <a
                 href="#"
-                className="text-blue-900 font-medium hover:text-blue-700 transition-colors flex items-center gap-1"
+                className={`${headerStyles.learnMore} transition-colors flex items-center gap-1`}
               >
                 Learn more{" "}
                 <span className="text-lg" aria-hidden="true">
-                  →
+                    <svg width="25" height="26" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_1_69)">
+                        <path d="M25 0.5V25.5H0V0.5H25Z" fill="white" fill-opacity="0.01"/>
+                        <path d="M21.875 13L3.125 13" stroke="#2E4156" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.625 19.25L21.875 13L15.625 6.75" stroke="#2E4156" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_1_69">
+                        <rect width="25" height="25" fill="white" transform="matrix(0 -1 -1 0 25 25.5)"/>
+                        </clipPath>
+                        </defs>
+                    </svg>
                 </span>
               </a>
             </div>
@@ -243,6 +294,192 @@ const HowItWorks = () => {
   );
 };
 
+// DomainsSection
+
+const AviationIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<g clip-path="url(#clip0_1_109)">
+<path d="M47.5 53.75C47.5 54.0815 47.3683 54.3995 47.1339 54.6339C46.8995 54.8683 46.5815 55 46.25 55H23.75C23.4185 55 23.1005 54.8683 22.8661 54.6339C22.6317 54.3995 22.5 54.0815 22.5 53.75C22.5 53.4185 22.6317 53.1005 22.8661 52.8661C23.1005 52.6317 23.4185 52.5 23.75 52.5H46.25C46.5815 52.5 46.8995 52.6317 47.1339 52.8661C47.3683 53.1005 47.5 53.4185 47.5 53.75ZM58.6087 33.9792L55.6963 30.4197C54.8499 29.3757 53.656 28.6712 52.333 28.435C51.01 28.1988 49.6461 28.4466 48.4907 29.1332L41.803 33.0672L32.6976 30.032C32.5524 29.9838 32.3946 29.9904 32.2539 30.0505L29.6757 31.1553C29.3865 31.2793 29.133 31.4742 28.9389 31.7219C28.7447 31.9696 28.616 32.2622 28.5646 32.5727C28.5132 32.8833 28.5409 33.2017 28.645 33.4988C28.749 33.7958 28.9262 34.0619 29.1602 34.2725L33.3144 38.0112L29.9602 39.9279L25.8711 38.1755C25.7933 38.1422 25.7096 38.125 25.625 38.125C25.5404 38.125 25.4567 38.1422 25.3789 38.1755L22.7612 39.2973C22.4749 39.42 22.2236 39.6122 22.0302 39.8563C21.8367 40.1005 21.7071 40.389 21.6531 40.6958C21.5991 41.0026 21.6224 41.3181 21.7209 41.6136C21.8194 41.9092 21.99 42.1755 22.2173 42.3886H22.2174L28.1073 47.9104C28.9874 48.743 30.1141 49.2672 31.3178 49.4042C32.5216 49.5411 33.7372 49.2833 34.7818 48.6697L58.4392 34.9153C58.5174 34.8698 58.5847 34.8079 58.6367 34.7339C58.6886 34.6598 58.7238 34.5754 58.7399 34.4864C58.7561 34.3974 58.7527 34.3059 58.73 34.2184C58.7074 34.1308 58.666 34.0492 58.6087 33.9792Z" fill="#2E4156"/>
+</g>
+<defs>
+<clipPath id="clip0_1_109">
+<rect width="40" height="40" fill="white" transform="translate(20 20)"/>
+</clipPath>
+</defs>
+  </svg>
+
+);
+const LockIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<path d="M52 32.9725H48.94C48.6855 30.7771 47.6342 28.752 45.9859 27.2821C44.3376 25.8122 42.2073 25 40 25C37.7927 25 35.6624 25.8122 34.0141 27.2821C32.3658 28.752 31.3145 30.7771 31.06 32.9725H28C27.2044 32.9725 26.4413 33.2889 25.8787 33.8522C25.3161 34.4156 25 35.1796 25 35.9762V51.9962C25 52.7929 25.3161 53.5569 25.8787 54.1202C26.4413 54.6835 27.2044 55 28 55H52C52.7956 55 53.5587 54.6835 54.1213 54.1202C54.6839 53.5569 55 52.7929 55 51.9962V35.9762C55 35.1796 54.6839 34.4156 54.1213 33.8522C53.5587 33.2889 52.7956 32.9725 52 32.9725ZM40 26.965C41.6836 26.9645 43.3109 27.5716 44.5837 28.675C45.8565 29.7784 46.6895 31.3041 46.93 32.9725H33.07C33.3105 31.3041 34.1435 29.7784 35.4163 28.675C36.6891 27.5716 38.3164 26.9645 40 26.965ZM46 45.9887C46 46.2543 45.8946 46.509 45.7071 46.6967C45.5196 46.8845 45.2652 46.99 45 46.99H43V48.9925C43 49.258 42.8946 49.5127 42.7071 49.7005C42.5196 49.8883 42.2652 49.9937 42 49.9937H38C37.7348 49.9937 37.4804 49.8883 37.2929 49.7005C37.1054 49.5127 37 49.258 37 48.9925V46.99H35C34.7348 46.99 34.4804 46.8845 34.2929 46.6967C34.1054 46.509 34 46.2543 34 45.9887V41.9837C34 41.7182 34.1054 41.4635 34.2929 41.2757C34.4804 41.088 34.7348 40.9825 35 40.9825H37V38.98C37 38.7144 37.1054 38.4598 37.2929 38.272C37.4804 38.0842 37.7348 37.9787 38 37.9787H42C42.2652 37.9787 42.5196 38.0842 42.7071 38.272C42.8946 38.4598 43 38.7144 43 38.98V40.9825H45C45.2652 40.9825 45.5196 41.088 45.7071 41.2757C45.8946 41.4635 46 41.7182 46 41.9837V45.9887Z" fill="#2E4156"/>
+  </svg>
+
+);
+const FinanceIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<path d="M40.2465 52.7643C39.0272 53.5206 37.6143 53.9272 36.1527 53.9272C31.9707 53.9272 28.568 50.6284 28.568 46.5735C28.568 42.5226 31.9707 39.2272 36.1527 39.2272C37.5878 39.2272 38.975 39.6214 40.1789 40.3513C40.4026 37.2265 39.5258 35.7024 41.4943 33.7696C40.3155 32.4886 39.3322 31.5676 38.8589 31.1506H32.9159C32.5418 32.024 31.9264 34.1645 34.178 35.409C34.5221 35.5992 34.6426 36.0242 34.4464 36.3578C34.2502 36.6917 33.8115 36.8082 33.4675 36.6177C32.2069 35.9209 31.5573 34.9912 31.2833 34.0302C30.9098 35.2864 30.9329 36.6839 32.1452 37.7404C32.4402 37.9972 32.4647 38.4371 32.1999 38.7227C31.9334 39.0091 31.4796 39.0315 31.1866 38.7751C29.741 37.5158 29.4632 35.923 29.733 34.3935C26.8708 37.8221 23.3945 43.1844 23.3945 48.473C23.3945 53.4146 29.9617 56 36.4498 56C38.3775 56 40.2351 55.7717 41.9028 55.3345C41.0898 54.6746 40.4552 53.781 40.2465 52.7643ZM32.835 29.7585H38.7086L41.6099 24.7402C41.7059 24.536 41.6015 24.3305 41.5511 24.2537C41.5006 24.1773 41.3541 24 41.0718 24H30.6113C30.3289 24 30.1825 24.1773 30.132 24.2537C30.0816 24.3305 29.9772 24.536 30.0977 24.786L32.835 29.7585ZM41.6106 36.9322C42.0335 42.0519 56.3688 41.9616 56.3945 36.7471C56.3945 34.4562 53.2139 32.7363 48.997 32.7363C46.5103 32.7363 44.3054 33.3331 42.948 34.3737L42.9469 34.375C42.1555 34.9792 41.6057 35.7559 41.6057 36.7365C41.6057 36.8001 41.605 36.8687 41.6106 36.9322Z" fill="#2E4156"/>
+<path d="M41.3945 45.0067V47.1135C41.4924 49.336 44.6771 51 48.8874 51C53.1391 51 56.3488 49.3083 56.3945 47.0574V45C54.834 46.4274 52.14 47.314 48.8874 47.314C45.6428 47.314 42.9545 46.4303 41.3945 45.0067Z" fill="#2E4156"/>
+<path d="M42.3927 50.0674V51.4516C42.4661 51.6952 41.876 53.5652 44.5381 54.9493C45.8165 55.6276 47.537 56 49.387 56C53.3763 56 56.3892 54.3038 56.3945 52.0544V50.0608C54.9378 51.4743 52.4231 52.3523 49.387 52.3523C46.3583 52.3523 43.8489 51.4772 42.3927 50.0674ZM49.387 42.293C47.0083 42.293 44.1979 41.7093 42.4596 40.0819C42.4387 40.0624 42.4132 40.0453 42.3927 40.0255C42.3927 40.2381 42.3927 42.174 42.3927 42.1048C42.4841 44.3059 45.4569 45.9537 49.387 45.9537C53.3557 45.9537 56.3518 44.2784 56.3945 42.0494V40C54.6811 41.6631 51.7859 42.293 49.387 42.293ZM41.0333 42.242C39.9633 41.3158 38.6198 40.8092 37.2199 40.8092C34.0078 40.8092 31.3945 43.4474 31.3945 46.6901C31.3945 49.9369 34.0078 52.5785 37.2199 52.5785C38.6198 52.5785 39.9633 52.0715 41.0333 51.1453V47.1468C41.0321 47.1062 41.0247 47.0672 41.0247 47.0263C41.0247 47.0109 41.0323 46.9981 41.0333 46.983V42.242ZM39.3712 44.6095L37.96 46.9364H38.7831C38.9692 46.9364 39.0944 47.0833 39.0944 47.2591C39.0944 47.4399 38.9643 47.5734 38.7831 47.5734H37.5989V48.346H38.7831C38.9699 48.346 39.0944 48.4944 39.0944 48.6688C39.0944 48.8496 38.9643 48.9831 38.7831 48.9831H37.5989V49.7051C37.5989 49.9272 37.417 50.0872 37.2205 50.0872C37.0254 50.0872 36.8422 49.9286 36.8422 49.7051V48.9831H35.658C35.4767 48.9831 35.3467 48.8495 35.3467 48.6688C35.3467 48.4947 35.4708 48.346 35.658 48.346H36.8422V47.5734H35.658C35.4767 47.5734 35.3467 47.4399 35.3467 47.2591C35.3467 47.0836 35.4716 46.9364 35.658 46.9364H36.4811L35.0699 44.6095C34.9561 44.4243 34.994 44.2174 35.1203 44.0999C35.2888 43.9419 35.5955 43.9242 35.7669 44.227L37.2205 46.8005L38.6742 44.227C38.846 43.9236 39.1536 43.9431 39.3208 44.0999C39.4466 44.2169 39.4854 44.4236 39.3712 44.6095Z" fill="#2E4156"/>
+  </svg>
+
+);
+const EnergyIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48.1803 30.1392H50.6019C50.8635 30.1392 51.0758 30.3515 51.0758 30.6131V37.6205H51.7649V36.6938C51.7649 36.4322 51.9772 36.2199 52.2388 36.2199H53.3835C53.8293 36.2199 54.2343 36.4013 54.5268 36.6952C54.8193 36.9877 55.0021 37.3927 55.0021 37.8385V44.1541C55.0021 44.5999 54.8207 45.0049 54.5268 45.2974C54.2343 45.5899 53.8293 45.7727 53.3835 45.7727H52.2388C51.9772 45.7727 51.7649 45.5603 51.7649 45.2988V44.372H51.0758V47.0186C51.0758 47.1649 51.0097 47.2957 50.9056 47.3815L46.4379 51.7184C46.3409 51.814 46.2115 51.8576 46.0863 51.852L36.0723 51.8365C35.9288 51.8365 35.8009 51.7732 35.7137 51.672L31.6932 47.4701L27.6262 47.4912C27.3661 47.4926 27.1537 47.2816 27.1523 47.0215V47.0201H27.1509V44.1948H25.9879C25.9738 44.1948 25.9598 44.1948 25.9471 44.1934V45.7952C25.9471 46.0568 25.7348 46.2691 25.4732 46.2691C25.2116 46.2691 24.9993 46.0568 24.9993 45.7952V35.8458C24.9993 35.5842 25.2116 35.3719 25.4732 35.3719C25.7348 35.3719 25.9471 35.5842 25.9471 35.8458V37.4476C25.9612 37.4462 25.9738 37.4462 25.9879 37.4462H27.1509V34.8375C27.1509 34.5759 27.3632 34.3636 27.6248 34.3636C27.6417 34.3636 27.6586 34.365 27.6754 34.3664L32.4469 34.455L38.3997 30.232C38.4826 30.1729 38.5783 30.1448 38.6739 30.1448V30.1434H40.7102V29.0999H39.4698C39.2083 29.0999 38.9959 28.8876 38.9959 28.626C38.9959 28.3644 39.2083 28.1521 39.4698 28.1521H49.4192C49.6808 28.1521 49.8931 28.3644 49.8931 28.626C49.8931 28.8876 49.6808 29.0999 49.4192 29.0999H48.1789V30.1434L48.1803 30.1392ZM53.053 37.508V44.4831H53.3821C53.4693 44.4831 53.5522 44.448 53.6141 44.3861C53.676 44.3242 53.7112 44.2413 53.7112 44.1541V37.8385C53.7112 37.7513 53.676 37.6683 53.6141 37.6065C53.5522 37.5446 53.4693 37.5094 53.3821 37.5094H53.053V37.508ZM41.658 29.0957V30.1392H47.2325V29.0957H41.658ZM25.9485 38.3869V43.247C25.9626 43.2456 25.9753 43.2456 25.9893 43.2456H27.1523V38.3898H25.9893C25.9753 38.3898 25.9612 38.3898 25.9485 38.3884V38.3869ZM40.2489 38.6077C41.0772 38.7216 42.0152 38.671 41.9294 39.3137C41.9111 39.4459 41.8408 39.5584 41.741 39.6315L35.109 44.4831C34.6702 44.8038 34.1344 44.2427 34.4509 43.8194L37.1059 40.2657C34.3257 39.8678 34.6294 40.5315 38.1254 34.3327C38.2126 34.1794 38.3715 34.0922 38.5361 34.0922V34.0894H43.714C44.1288 34.0894 44.3707 34.6069 44.0191 34.9261L40.2489 38.6077ZM51.7663 43.4228V38.5669H51.0772V43.4228H51.7663Z" fill="#2E4156"/>
+  </svg>
+);
+const TransportationIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<path d="M45 28.3333H35C31.3181 28.3333 28.3333 31.318 28.3333 34.9999V44.9999C28.3333 48.6818 31.3181 51.6666 35 51.6666H45C48.6819 51.6666 51.6667 48.6818 51.6667 44.9999V34.9999C51.6667 31.318 48.6819 28.3333 45 28.3333Z" fill="#2E4156" stroke="#2E4156" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M33.3333 51.6667L28.3333 56.6667M46.6666 51.6667L51.6667 56.6667" stroke="#2E4156" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M35 41.25C32.9289 41.25 31.25 42.929 31.25 45C31.25 47.071 32.9289 48.75 35 48.75C37.071 48.75 38.75 47.071 38.75 45C38.75 42.929 37.071 41.25 35 41.25ZM45 41.25C42.929 41.25 41.25 42.929 41.25 45C41.25 47.071 42.929 48.75 45 48.75C47.071 48.75 48.75 47.071 48.75 45C48.75 42.929 47.071 41.25 45 41.25ZM35 31.25C32.9289 31.25 31.25 32.9289 31.25 35V36.6667C31.25 38.7377 32.9289 40.4167 35 40.4167H45C47.071 40.4167 48.75 38.7377 48.75 36.6667V35C48.75 32.9289 47.071 31.25 45 31.25H35Z" fill="#F0F1F4"/>
+<path d="M33.3333 23.3333H46.6666M35 23.3333L38.3333 28.3333M45 23.3333L41.6666 28.3333" stroke="#2E4156" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+);
+const ManufacturingIcon = () => (
+ <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="#D4D8DD" fill-opacity="0.2"/>
+<path d="M54.2188 45.625H46.625C45.6125 48.3 43.025 50.2063 40 50.2063C36.975 50.2063 34.3875 48.3 33.375 45.625H25.7812L24.4688 47.1688C24.1813 47.5063 24.0938 47.975 24.2375 48.3937C24.9375 50.3938 26.0188 52.2188 27.45 53.8187C27.7375 54.1375 28.1625 54.2938 28.5875 54.2188L32.2937 53.6063C33.0063 54.1063 33.7687 54.5312 34.5687 54.8875L35.8625 58.2875C36.0187 58.6937 36.3687 58.9875 36.8 59.0687C37.8625 59.275 38.9312 59.375 40 59.375C41.0688 59.375 42.1375 59.275 43.2 59.0687C43.6312 58.9875 43.9812 58.6937 44.1375 58.2875L45.4312 54.8875C46.2312 54.5312 46.9938 54.1063 47.7063 53.6063L51.4125 54.2188C51.8375 54.2938 52.2625 54.1375 52.55 53.8187C53.9813 52.2188 55.0625 50.3938 55.7625 48.3937C55.9062 47.975 55.8187 47.5063 55.5312 47.1688L54.2188 45.625ZM55.625 36.25H55.5706C55.1525 30.9838 52.1206 26.4475 47.7625 23.9437L46.2313 32.1063C46.1188 32.7063 45.5938 33.125 45 33.125C44.925 33.125 44.85 33.1187 44.7688 33.1062C44.2 32.9956 43.7956 32.5162 43.7556 31.9606L45.6038 22.1056C45.6719 21.74 45.5744 21.3631 45.3369 21.0769C45.0994 20.7906 44.7469 20.625 44.375 20.625H35.625C35.2531 20.625 34.9006 20.7906 34.6631 21.0769C34.4256 21.3631 34.3281 21.74 34.3962 22.1056L36.2444 31.9606C36.2044 32.5162 35.8 32.9956 35.2313 33.1062C35.15 33.1187 35.075 33.125 35 33.125C34.4062 33.125 33.8813 32.7063 33.7688 32.1063L32.2375 23.9437C27.8794 26.4475 24.8475 30.9838 24.4294 36.25H24.375C22.9962 36.25 21.875 37.3713 21.875 38.75V41.25C21.875 42.6287 22.9962 43.75 24.375 43.75H55.625C57.0037 43.75 58.125 42.6287 58.125 41.25V38.75C58.125 37.3713 57.0037 36.25 55.625 36.25ZM50 33.125C50.6875 33.125 51.25 33.6875 51.25 34.375V36.25H48.75V34.375C48.75 33.6875 49.3125 33.125 50 33.125ZM28.75 34.375C28.75 33.6875 29.3125 33.125 30 33.125C30.6875 33.125 31.25 33.6875 31.25 34.375V36.25H28.75V34.375ZM24.375 41.25V38.75H25.625H28.75H31.25H48.75H51.25H54.375H55.625L55.6269 41.25H24.375Z" fill="#2E4156"/>
+</svg>
+);
+
+// --- Domain Card Component ---
+const DomainCard = ({ title, regulations, Icon, hasLock = false }) => {
+  return (
+    <div className={`relative duration-300`}>
+      {/* Icon Container with Border/Shape - looks like a rounded corner piece */}
+      <div
+        className={`absolute top-7 -left-2 rounded-md ${
+          hasLock ? 'bg-transparent' : 'bg-gray-700'
+        }`}
+      >
+        <svg width="10" height="81" viewBox="0 0 10 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.5" width="10" height="80" rx="4" fill="#2E4156"/>
+        </svg>
+      </div>
+
+      <div className={`flex items-center ${headerStyles.domainCard}`}>
+        {/* Icon in the image is centered vertically or slightly above center */}
+        <div className={`p-1 mr-4 ${hasLock ? 'mt-0' : 'mt-0'}`}>
+          <Icon />
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-800">{title}</h3>
+          <p className="text-sm text-gray-500 mt-0.5">{regulations}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Main Section Component ---
+const DomainsSection = () => {
+  const domains = [
+    {
+      title: 'Aviation',
+      regulations: 'FAA 8900',
+      Icon: AviationIcon,
+      hasLock: false,
+      position: 'top-left',
+    },
+    {
+      title: 'Healthcare',
+      regulations: 'HIPAA, FDA 483',
+      Icon: LockIcon, // Using LockIcon as the main icon for simplicity based on the image's placement
+      hasLock: false,
+      position: 'top-center',
+    },
+    {
+      title: 'Finance',
+      regulations: 'ERISA 5500, SEC',
+      Icon: FinanceIcon,
+      hasLock: false,
+      position: 'top-right',
+    },
+    {
+      title: 'Energy',
+      regulations: 'EPA, NRC',
+      Icon: EnergyIcon,
+      hasLock: false,
+      position: 'bottom-left',
+    },
+    {
+      title: 'Transportation',
+      regulations: 'DOT, FMCSA',
+      Icon: TransportationIcon,
+      hasLock: false,
+      position: 'bottom-center',
+    },
+    {
+      title: 'Manufacturing',
+      regulations: 'OSHA, ISO',
+      Icon: ManufacturingIcon,
+      hasLock: false,
+      position: 'bottom-right',
+    },
+  ];
+
+  return (
+    <section className={headerStyles.domainsSection}>
+      <div className="w-full text-center">
+        {/* 'Domains' Divider Text */}
+        <div className="flex items-center justify-center mb-6">
+          <div className="w-8 h-px bg-gray-300"></div>
+          <p className="mx-4 text-sm font-medium text-gray-500 uppercase tracking-widest">
+            Domains
+          </p>
+          <div className="w-8 h-px bg-gray-300"></div>
+        </div>
+
+        {/* Main Title */}
+        <h1 className="text-4xl font-bold text-gray-900 mb-6">
+          Compliance That Works Like You Do
+        </h1>
+
+        {/* Description Text */}
+        <p className="max-w-3xl mx-auto text-lg text-gray-600 mb-12 leading-relaxed">
+          Workknowledge includes preconfigured regulatory libraries across 20+
+          domains—from aviation and healthcare to finance and energy—so
+          consultants can serve multiple industries without rebuilding frameworks
+          from scratch
+        </p>
+
+        {/* --- Domains Grid --- */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {domains.map((domain, index) => (
+            <DomainCard key={index} {...domain} />
+          ))}
+        </div>
+
+        {/* --- Button --- */}
+        <div className="mt-12">
+          {/*
+            For the 'View All Domain' button, the dark background, border-radius,
+            and font style are applied using Tailwind. The exact box-shadow
+            might require custom CSS, which you can place in your .module.css.
+          */}
+          <button
+            className="px-8 py-3 text-lg font-medium text-white rounded-lg bg-gray-800 hover:bg-gray-700 transition duration-300 shadow-xl"
+            style={{
+              // Custom style for a deeper, darker, more pronounced shadow if needed
+              boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            }}
+          >
+            View All Domain
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
 
 
 function LandingPage() {
@@ -252,6 +489,7 @@ function LandingPage() {
             <Header />
             <TrustedBy />
             <HowItWorks />
+            <DomainsSection />
         </>
     )
 }
