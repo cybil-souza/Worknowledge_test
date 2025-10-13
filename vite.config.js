@@ -12,6 +12,9 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  server: {
+    allowedHosts: ["upward-emu-trivially.ngrok-free.app"],
+  },
 })
 
 

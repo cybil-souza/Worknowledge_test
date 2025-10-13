@@ -6,6 +6,7 @@
     border-radius: 85px;
     border: 2px solid #2E4156;
     background-color: #FFFFFF;
+    padding-left: 0px !important;
 } 
 
 .ContentContainer {

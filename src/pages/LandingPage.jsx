@@ -4,6 +4,7 @@ import navStyles from '../styles/Navbar.module.css';
 import headerStyles from '../styles/Header.module.css'
 import heroImage from '../assets/hero-img.png';
 import howItWorks from '../assets/how-it-works.png';
+import compilance from '../assets/compilance-img.png';
 
 const Navbar = () => {
   return (
@@ -429,21 +430,39 @@ const DomainsSection = () => {
     <section className={headerStyles.domainsSection}>
       <div className="w-full text-center">
         {/* 'Domains' Divider Text */}
-        <div className="flex items-center justify-center mb-6">
-          <div className="w-8 h-px bg-gray-300"></div>
-          <p className="mx-4 text-sm font-medium text-gray-500 uppercase tracking-widest">
-            Domains
-          </p>
-          <div className="w-8 h-px bg-gray-300"></div>
+        <div className="flex items-center justify-center gap-3 mb-2">
+          <span className="block w-6 h-[1.5px] ">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_99)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_99" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+          </span>
+          <span className={headerStyles.trustedByText}>Domains</span>
+          <span className="block w-6 h-[1.5px] ">
+            <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_101)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                <linearGradient id="paint0_linear_1_101" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                <stop/>
+                <stop offset="1" stop-opacity="0.4"/>
+                </linearGradient>
+                </defs>
+            </svg>
+          </span>
         </div>
 
         {/* Main Title */}
-        <h1 className="text-4xl font-bold text-gray-900 mb-6">
+        <h1 className={`${headerStyles.trustedHeading} mb-6`}>
           Compliance That Works Like You Do
         </h1>
 
         {/* Description Text */}
-        <p className="max-w-3xl mx-auto text-lg text-gray-600 mb-12 leading-relaxed">
+        <p className={`${headerStyles.domainsPgraph} mx-auto mb-12 leading-relaxed`}>
           Workknowledge includes preconfigured regulatory libraries across 20+
           domains—from aviation and healthcare to finance and energy—so
           consultants can serve multiple industries without rebuilding frameworks
@@ -459,16 +478,12 @@ const DomainsSection = () => {
 
         {/* --- Button --- */}
         <div className="mt-12">
-          {/*
-            For the 'View All Domain' button, the dark background, border-radius,
-            and font style are applied using Tailwind. The exact box-shadow
-            might require custom CSS, which you can place in your .module.css.
-          */}
           <button
-            className="px-8 py-3 text-lg font-medium text-white rounded-lg bg-gray-800 hover:bg-gray-700 transition duration-300 shadow-xl"
+            className="px-12 py-3 text-lg font-medium text-white rounded-4xl transition duration-300 shadow-xl"
             style={{
-              // Custom style for a deeper, darker, more pronounced shadow if needed
-              boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+              boxShadow: '0px 0px 20px 0px #DADDF380',
+              backgroundColor: "#2E4156",
+              color: "#ffffff"
             }}
           >
             View All Domain
@@ -481,6 +496,494 @@ const DomainsSection = () => {
 
 
 
+// advantage section
+const advantages = [
+  {
+    title: "Sell Smarter",
+    description: "Bundle Workknowledge into advisory packages or compliance retainers.",
+    icon: <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="40" fill="#F0F1F4"/>
+                <path d="M53.8 30.0332C53.75 29.9832 53.6999 29.9333 53.6333 29.8832C50.95 27.6832 47.9333 25.9332 44.65 24.6333L42.5666 23.8165C40.9333 23.1666 39.0833 23.1666 37.4666 23.8165L35.3333 24.6499C32.0666 25.9332 29.05 27.6999 26.35 29.8999C25.5333 30.5665 24.9 31.4165 24.4833 32.3665V32.3832C24.2833 32.7832 24.15 33.2166 24.05 33.6499C23.1 37.8333 23.1 42.2332 24.05 46.3499C24.3666 47.7999 25.2 49.1332 26.3667 50.1166C26.4166 50.1499 26.4667 50.1832 26.5333 50.2166C29.15 52.3499 32.1 54.0666 35.3167 55.3333L37.4334 56.1666C38.2667 56.4998 39.1333 56.6666 40 56.6666C40.8667 56.6666 41.7333 56.4998 42.5666 56.1832L44.7 55.3333C47.1 54.3832 49.35 53.1832 51.4166 51.7666C52.1167 51.2832 52.8 50.7665 53.4667 50.2333C53.5166 50.1999 53.5834 50.1499 53.6333 50.1166C54.8167 49.1332 55.65 47.7999 55.9667 46.3499C56.4333 44.2998 56.6667 42.1666 56.6667 39.9999C56.6667 37.8166 56.4333 35.6665 55.9667 33.6499C55.6667 32.2666 54.9 30.9832 53.8 30.0332ZM28.4834 32.4665C30.9 30.4832 33.6 28.9 36.55 27.7499L38.6834 26.9166C39.5167 26.5833 40.4833 26.5833 41.3333 26.9332L43.45 27.7499C43.5478 27.7988 43.661 27.832 43.7596 27.8801L32.0702 34.2516L32.0666 34.2499L28.4667 32.4832L28.4834 32.4665ZM38.3333 52.9333L36.5333 52.2332C33.5834 51.0666 30.8834 49.4832 28.5 47.5332C28.4667 47.4999 28.4333 47.4665 28.3834 47.4499C27.8333 46.9499 27.4499 46.3165 27.3 45.6166C26.55 42.3332 26.4833 38.8832 27.0833 35.5166L29.6167 36.7499L29.6208 36.7519V41.7081C29.6208 42.6285 30.3662 43.3747 31.2874 43.3747C32.2086 43.3747 32.9541 42.6285 32.9541 41.7081V38.4019L38.3333 41.0332V52.9333ZM39.9666 38.1166L35.7343 36.0504L47.448 29.6655L47.4499 29.6666C48.7166 30.3832 49.9167 31.1832 51.05 32.0832L39.9666 38.1166Z" fill="#2E4156"/>
+            </svg>
+  },
+  {
+    title: "Deliver Faster",
+    description: "Automated gap analysis and proof generation cuts manual review time by up to 80%.",
+    icon: <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="40" fill="#F0F1F4"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M20 31.25C20 30.5597 20.5596 30 21.25 30H25.4167C25.4897 30 25.5622 30.0021 25.6341 30.0062L25.6173 30H41.6667C42.5872 30 43.3333 30.7462 43.3333 31.6667V50L35.7823 50.1163C35.5397 48.4268 34.4523 47.01 32.9618 46.3077C32.3165 46.0035 31.5952 45.8333 30.8333 45.8333C30.0715 45.8333 29.3502 46.0035 28.7048 46.3077C28.1191 46.5837 27.5956 46.97 27.1611 47.44C26.9431 47.4793 26.7185 47.5 26.489 47.5H26.3183C25.6279 47.5 25.0683 46.9403 25.0683 46.25C25.0683 45.5597 25.6279 45 26.3183 45H26.489C27.1794 45 27.739 44.4403 27.739 43.75C27.739 43.0597 27.1794 42.5 26.489 42.5H24.6516H24.5833C23.893 42.5 23.3333 41.9403 23.3333 41.25C23.3333 40.5597 23.893 40 24.5833 40H24.6516H26.489H26.5573C27.2477 40 27.8073 39.4403 27.8073 38.75C27.8073 38.0597 27.2477 37.5 26.5573 37.5H25.4167H22.9167H22.7186C22.0283 37.5 21.4686 36.9403 21.4686 36.25C21.4686 35.5597 22.0283 35 22.7186 35H22.9167H25.4167C26.107 35 26.6667 34.4404 26.6667 33.75C26.6667 33.0597 26.107 32.5 25.4167 32.5H21.25C20.5596 32.5 20 31.9404 20 31.25ZM27.8834 30.9255L27.8833 30.8333L27.6768 30.7574C27.7477 30.811 27.8166 30.8671 27.8834 30.9255ZM56.6667 43.7387C56.6667 43.3247 56.5125 42.9253 56.2343 42.6187L51.3293 37.2133C51.0135 36.8652 50.5652 36.6667 50.0952 36.6667H45.8333V50H45.9025C46.1773 48.3618 47.2487 46.9937 48.7048 46.3077C49.3502 46.0035 50.0715 45.8333 50.8333 45.8333C50.9697 45.8333 51.1048 45.8388 51.2385 45.8495C51.851 45.8985 52.432 46.058 52.9618 46.3077C54.3675 46.97 55.4147 48.2678 55.7328 49.8307C56.2858 49.5595 56.6667 48.9908 56.6667 48.3333V43.7387ZM30.8333 48.3333C31.922 48.3333 32.8482 49.0292 33.1912 50.0005C33.2833 50.261 33.3333 50.5413 33.3333 50.8333C33.3333 52.214 32.214 53.3333 30.8333 53.3333C29.4526 53.3333 28.3333 52.214 28.3333 50.8333C28.3333 50.5413 28.3834 50.261 28.4754 50.0005C28.8185 49.0292 29.7446 48.3333 30.8333 48.3333ZM50.8333 48.3333C51.922 48.3333 52.8482 49.0292 53.1913 50.0005C53.2833 50.261 53.3333 50.5413 53.3333 50.8333C53.3333 52.214 52.214 53.3333 50.8333 53.3333C49.4527 53.3333 48.3333 52.214 48.3333 50.8333C48.3333 50.5413 48.3833 50.261 48.4753 50.0005C48.8185 49.0292 49.7447 48.3333 50.8333 48.3333Z" fill="#2E4156"/>
+            </svg>
+  },
+  {
+    title: "Own the Relationship",
+    description: "Keep client data secure and local while offering continuous audit updates.",
+    icon: <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="80" height="80" rx="40" fill="#F0F1F4"/>
+                <path d="M35 39.6001C39.412 39.6001 43 36.0121 43 31.6001C43 27.1881 39.412 23.6001 35 23.6001C30.588 23.6001 27 27.1881 27 31.6001C27 36.0121 30.588 39.6001 35 39.6001ZM31.04 34.4281C31.352 34.1161 31.86 34.1161 32.172 34.4281C32.392 34.6481 32.636 34.8361 32.888 34.9961C34.176 35.7961 35.824 35.7961 37.112 34.9961C37.364 34.8361 37.608 34.6481 37.828 34.4281C38.14 34.1161 38.648 34.1161 38.96 34.4281C39.272 34.7401 39.272 35.2481 38.96 35.5601C37.868 36.6521 36.432 37.1961 35 37.1961C33.568 37.1961 32.132 36.6521 31.04 35.5601C30.728 35.2481 30.728 34.7401 31.04 34.4281ZM40.152 56.4001H25V51.2001C25 45.6841 29.484 41.2001 35 41.2001C35.588 41.2001 36.164 41.2561 36.728 41.3521C35.5988 43.0934 34.9985 45.1247 35 47.2001C35 51.0841 37.064 54.4961 40.152 56.4001ZM45.8 38.0001C40.728 38.0001 36.6 42.1281 36.6 47.2001C36.6 52.2721 40.728 56.4001 45.8 56.4001C50.872 56.4001 55 52.2721 55 47.2001C55 42.1281 50.872 38.0001 45.8 38.0001ZM46.6 52.0001V53.2001C46.6 53.6401 46.24 54.0001 45.8 54.0001C45.36 54.0001 45 53.6401 45 53.2001V52.0001H43.8C43.36 52.0001 43 51.6401 43 51.2001C43 50.7601 43.36 50.4001 43.8 50.4001H46.6C47.26 50.4001 47.8 49.8601 47.8 49.2001C47.8 48.5401 47.26 48.0001 46.6 48.0001H45C43.456 48.0001 42.2 46.7441 42.2 45.2001C42.2 43.6561 43.456 42.4001 45 42.4001V41.2001C45 40.7601 45.36 40.4001 45.8 40.4001C46.24 40.4001 46.6 40.7601 46.6 41.2001V42.4001H47.8C48.24 42.4001 48.6 42.7601 48.6 43.2001C48.6 43.6401 48.24 44.0001 47.8 44.0001H45C44.34 44.0001 43.8 44.5401 43.8 45.2001C43.8 45.8601 44.34 46.4001 45 46.4001H46.6C48.144 46.4001 49.4 47.6561 49.4 49.2001C49.4 50.7441 48.144 52.0001 46.6 52.0001Z" fill="#2E4156"/>
+            </svg>
+  },
+];
+
+const ConsultingAdvantage = () => {
+  return (
+    // Outer container matching the background and padding shown in the image
+    <div className={headerStyles.advantageSection}> 
+      <div className="w-full">
+        
+        {/* Header Section */}
+        <div className="mb-10">
+          {/* Subtitle/Delineator */}
+           <div className="flex items-center justify-start gap-3 mb-2">
+                <span className="block w-6 h-[1.5px] ">
+                    <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_99)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_1_99" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                        <stop/>
+                        <stop offset="1" stop-opacity="0.4"/>
+                        </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+                <span className={headerStyles.trustedByText}>Compliance Advantage</span>
+                <span className="block w-6 h-[1.5px] ">
+                    <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_101)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_1_101" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                        <stop/>
+                        <stop offset="1" stop-opacity="0.4"/>
+                        </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+            </div>
+          
+          {/* Main Title */}
+          <h2 className={headerStyles.trustedHeading}>
+            The Consulting Advantage
+          </h2>
+        </div>
+
+        {/* Cards/Advantage Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {advantages.map((advantage, index) => (
+            // Card Container with custom styling for box-shadow and subtle radius
+            <div key={index} className={`p-8 bg-white ${headerStyles.advantageCard}`}>
+              
+              {/* Icon Circle */}
+              <div className="flex items-center justify-start mb-5">
+                {/* Note: In a real app, you'd use an actual SVG or icon component (e.g., from Heroicons or Font Awesome) */}
+                <span className="">{advantage.icon}</span> 
+              </div>
+
+              {/* Title */}
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {advantage.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-gray-600">
+                {advantage.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+// complaince scale
+
+const features = [
+  "Add unlimited client accounts under one consulting license.",
+  "Generate branded reports with your firm's logo.",
+  "Track client version history and audit progress.",
+];
+
+const ScalingCompliance = () => {
+  return (
+    // Outer container matching the background and padding shown
+    <div className={headerStyles.complianceContainer}>
+      <div className="w-full">
+        
+        {/* Main Grid Container: 1 column on mobile, 2 columns on medium screens and up */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-30 items-center">
+          
+          {/* Left Column: Image */}
+          <div className="lg:order-1">
+            {/* The custom CSS class applies the large, distinct rounded corners and shadow */}
+            <div className={headerStyles.imageContainer}>
+              {/* Note: Replace 'your-image-url.jpg' with the actual path to your image */}
+              <img
+                src={compilance} 
+                alt="A group of people working together at a large white table with plants and design materials."
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Column: Content */}
+          <div className="lg:order-2">
+            
+           <div className="mb-7.5">
+                {/* Subtitle/Delineator */}
+                <div className="flex items-center justify-start gap-3 mb-2">
+                    <span className="block w-6 h-[1.5px] ">
+                        <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_99)" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_1_99" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                            <stop/>
+                            <stop offset="1" stop-opacity="0.4"/>
+                            </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <span className={headerStyles.trustedByText}>Compliance Scales</span>
+                    <span className="block w-6 h-[1.5px] ">
+                        <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_101)" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_1_101" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                            <stop/>
+                            <stop offset="1" stop-opacity="0.4"/>
+                            </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                </div>
+     
+                <h2 className={headerStyles.trustedHeading}>
+                    Compliance That Scales With You
+                </h2>
+            </div>
+
+            {/* Introductory Text */}
+            <p className="text-xl text-gray-600 mb-8">
+              Whether you serve five clients or five hundred, Workknowledge helps 
+              your firm manage compliance workloads efficiently.
+            </p>
+
+            {/* Feature List */}
+            <ul className="space-y-4">
+              {features.map((feature, index) => (
+                <li key={index} className="flex items-center">
+                  {/* Icon Placeholder - matching the small, dark icons in the image */}
+                  <div className="flex-shrink-0 mt-1 mr-3 text-lg text-gray-700">
+                    {index === 0 && 
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="20" fill="#F0F1F4"/>
+                            <path d="M18.207 22.958C19.4068 22.8613 20.612 22.8613 21.8117 22.958C22.465 22.9961 23.1153 23.0778 23.7583 23.2027C25.1497 23.4844 26.058 23.9441 26.4474 24.6855C26.7397 25.2641 26.7397 25.9529 26.4474 26.5316C26.058 27.273 25.1857 27.7623 23.7438 28.0144C23.1013 28.1439 22.451 28.2281 21.7973 28.2664C21.1917 28.3332 20.5861 28.3332 19.9733 28.3332H18.8703C18.6396 28.3035 18.4161 28.2887 18.1998 28.2887C17.5461 28.2551 16.8956 28.1733 16.2533 28.044C14.8619 27.7771 13.9535 27.3026 13.5642 26.5612C13.4139 26.274 13.3347 25.9532 13.3334 25.6271C13.3304 25.2989 13.4072 24.9752 13.557 24.6855C13.9391 23.9441 14.8475 23.4622 16.2533 23.2027C16.8984 23.076 17.5512 22.9943 18.207 22.958ZM20.0022 11.6665C22.419 11.6665 24.3783 13.6814 24.3783 16.1668C24.3783 18.6522 22.419 20.6671 20.0022 20.6671C17.5853 20.6671 15.6261 18.6522 15.6261 16.1668C15.6261 13.6814 17.5853 11.6665 20.0022 11.6665Z" fill="#2E4156"/>
+                        </svg>
+                    } 
+                    {index === 1 && 
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="20" fill="#F0F1F4"/>
+                            <path d="M26.1083 14.4085C25.85 13.1252 24.8583 12.1335 23.6416 11.9502C22.3083 11.7418 20.9417 11.6418 19.5917 11.6669L19.25 11.7502C16.6333 12.9002 14.5833 14.9919 13.475 17.6752L13.4166 17.8002L13.4083 17.9418C13.3583 18.6168 13.3333 19.3168 13.3333 20.0002C13.3333 21.8585 13.525 23.7335 13.8916 25.5918C14.15 26.8752 15.1416 27.8669 16.3583 28.0502C17.5667 28.2419 18.7833 28.3335 20 28.3335C21.2167 28.3335 22.4333 28.2419 23.6333 28.0502C24.8583 27.8669 25.85 26.8752 26.1083 25.5918C26.475 23.7335 26.6666 21.8585 26.6666 20.0002C26.6666 18.1419 26.475 16.2668 26.1083 14.4085ZM23.1917 20.4585L21.525 22.9585C21.2916 23.3085 20.8333 23.4335 20.4583 23.2419L19.3333 22.6835L18.0917 23.9252C17.925 24.0835 17.7167 24.1669 17.5 24.1669C17.2833 24.1669 17.075 24.0835 16.9083 23.9252C16.5833 23.6002 16.5833 23.0669 16.9083 22.7418L18.575 21.0752C18.8333 20.8252 19.2166 20.7585 19.5417 20.9252L20.55 21.4252L21.8083 19.5419C22.0583 19.1585 22.575 19.0502 22.9583 19.3085C23.3416 19.5585 23.45 20.0835 23.1917 20.4585ZM18.95 13.7668L18.9667 13.8752C19.0083 14.1502 19.025 14.3752 19.025 14.6002C19.025 15.0668 18.95 15.5169 18.8083 15.9419C18.6333 16.4752 18.1917 16.8835 17.6333 17.0252C16.9417 17.2002 16.2333 17.2752 15.525 17.2752C16.3333 15.8169 17.5083 14.6085 18.95 13.7668Z" fill="#2E4156"/>
+                        </svg>
+                    } 
+                    {index === 2 &&
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="20" fill="#F0F1F4"/>
+                            <g clip-path="url(#clip0_1_233)">
+                            <path d="M17.5 26.6668C21.1819 26.6668 24.1666 23.6821 24.1666 20.0002C24.1666 16.3183 21.1819 13.3335 17.5 13.3335C13.8181 13.3335 10.8333 16.3183 10.8333 20.0002C10.8333 23.6821 13.8181 26.6668 17.5 26.6668Z" fill="#2E4156"/>
+                            <path d="M24.1666 13.5498V15.2915C26.1083 15.9748 27.5 17.8248 27.5 19.9998C27.5 22.1748 26.1083 24.0248 24.1666 24.7081V26.4498C27.0416 25.7081 29.1666 23.1081 29.1666 19.9998C29.1666 16.8915 27.0416 14.2915 24.1666 13.5498Z" fill="#2E4156"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_1_233">
+                            <rect width="20" height="20" fill="white" transform="translate(10 10)"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    } 
+                  </div>
+                  <span className="text-lg text-gray-700">
+                    {feature}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const CTASection = () => {
+  return (
+    // Outer container matching the background and padding shown
+    <div className={headerStyles.ctaSection}>
+      
+      {/* Centered content wrapper */}
+      <div className="w-full flex flex-col items-center text-center">
+        
+        <div className="mb-7.5">
+            {/* Subtitle/Delineator */}
+            <div className="flex items-center justify-center gap-3 mb-2">
+                <span className="block w-6 h-[1.5px] ">
+                    <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="1" y1="-1" x2="19" y2="-1" transform="matrix(-1 0 0 1 20.5 2)" stroke="url(#paint0_linear_1_99)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_1_99" x1="0" y1="0.5" x2="20" y2="0.5" gradientUnits="userSpaceOnUse">
+                        <stop/>
+                        <stop offset="1" stop-opacity="0.4"/>
+                        </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+                <span className={headerStyles.trustedByText}>Worknowledge</span>
+                <span className="block w-6 h-[1.5px] ">
+                    <svg width="21" height="2" viewBox="0 0 21 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="1.5" y1="1" x2="19.5" y2="1" stroke="url(#paint0_linear_1_101)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_1_101" x1="0.5" y1="2.5" x2="20.5" y2="2.5" gradientUnits="userSpaceOnUse">
+                        <stop/>
+                        <stop offset="1" stop-opacity="0.4"/>
+                        </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+            </div>
+    
+            <h2 className={headerStyles.trustedHeading}>
+                Ready to Equip Your Firm with Worknowledge?
+            </h2>
+        </div>
+
+        {/* Description/Subtitle Text */}
+        <p className={headerStyles.workKnowledgeSectionText}>
+          Download the app and start delivering compliant, audit-ready 
+          documentation faster than ever
+        </p>
+
+        {/* Download Button */}
+       <button
+            className="px-12 py-3 text-lg font-medium text-white rounded-4xl transition duration-300 shadow-xl"
+            style={{
+              boxShadow: '0px 0px 20px 0px #DADDF380',
+              backgroundColor: "#2E4156",
+              color: "#ffffff"
+            }}
+          >
+            Download for Window
+          </button>
+      </div>
+    </div>
+  );
+};
+
+const Footer = () => {
+  const quickLinks1 = [
+    { label: "Features", href: "#" },
+    { label: "Use Faces", href: "#" },
+    { label: "Benefits", href: "#" },
+    { label: "Security", href: "#" },
+  ];
+
+  const quickLinks2 = [
+    { label: "Features", href: "#" },
+    { label: "Use Faces", href: "#" },
+    { label: "Benefits", href: "#" },
+    { label: "Security", href: "#" },
+  ];
+
+  const moreInfo = [
+    { label: "Unlock Experience", href: "#" },
+    { label: "Trusted Place", href: "#" },
+    { label: "Partners", href: "#" },
+  ];
+
+  const termsAndPolicies = [
+    { label: "Term of Use", href: "#" },
+    { label: "Terms of services", href: "#" },
+    { label: "Privacy Policy", href: "#" },
+  ];
+
+  return (
+    <footer className="bg-[#22262B] text-white">
+      {/* Main Footer Content */}
+      <div className="mx-auto px-4 md:px-[7.5rem] py-12">
+        {/* Desktop Layout */}
+        <div className="md:grid md:grid-cols-6 md:gap-8 mb-6">
+          {/* Logo and Description (wider column) */}
+          <div className='col-span-2'>
+            <div className="col-span-1">
+              <div className="flex items-center gap-[1rem] mb-4">
+                <svg className='w-11 h-11 shrink-0' width="55" height="55" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="55" height="55" rx="27.5" fill="white"/>
+                    <path d="M14.2812 33.6406L18.8125 16H21.1875L20.9219 20.5469L16.0781 38.75H13.6094L14.2812 33.6406ZM10.8906 16L14.5625 33.5L14.8906 38.75H12.2656L7 16H10.8906ZM26.3281 33.4531L29.9531 16H33.8594L28.5938 38.75H25.9688L26.3281 33.4531ZM22.1094 16L26.5938 33.6875L27.25 38.75H24.7812L20.0156 20.5469L19.7656 16H22.1094Z" fill="#22262B"/>
+                    <path d="M47.2656 16L44.8419 38.75H40.2656L32.807 20.5469L28.5938 38.75H24.7812L30.6856 16H34.6075L41.7656 33.4531L43.7656 16H47.2656Z" fill="#22262B"/>
+                </svg>
+                <span className="font-medium text-[2rem]">worknowledge</span>
+              </div>
+              <p className="text-[#FFFFFFCC] text-[1.25rem] mb-4">
+                worknowledge Desktop.
+                <br />
+                Compliance Intelligence for a Regulated World
+              </p>
+              <p className="text-[#FFFFFFB3] text-[1.25rem]">
+                Runs locally only. Windows 10 and 11 supported. Mac version coming soon.
+              </p>
+            </div>
+          </div>
+          
+          <div className='col-span-4 md:grid md:grid-cols-4 md:gap-8'>
+            {/* Quick Links Column 1 */}
+            <div className="flex flex-col md:items-center mt-10 md:mt-0">
+              <div className='flex flex-col'>
+                <h3 className="text-[1.25rem] mb-8">Quick Links</h3>
+                <ul className="space-y-2">
+                  {quickLinks1.map((link, index) => (
+                    <li key={index}>
+                      <a
+                        href={link.href}
+                        className="text-[#FFFFFFB3] text-[1.25rem] hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Quick Links Column 2 */}
+            <div className="flex flex-col md:items-center mt-6 md:mt-0">
+              <div className='flex flex-col'>
+                <h3 className="text-[1.25rem] mb-8">Quick Links</h3>
+                <ul className="space-y-2">
+                  {quickLinks2.map((link, index) => (
+                    <li key={index}>
+                      <a
+                        href={link.href}
+                        className="text-[#FFFFFFB3] text-[1.25rem] hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* More Info */}
+            <div className="flex flex-col md:items-center mt-6 md:mt-0">
+              <div className='flex flex-col'>
+                <h3 className="text-[1.25rem] mb-8">More Info</h3>
+                <ul className="space-y-2">
+                  {moreInfo.map((link, index) => (
+                    <li key={index}>
+                      <a
+                        href={link.href}
+                        className="text-[#FFFFFFB3] text-[1.25rem] hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Terms & Policies */}
+            <div className="flex flex-col md:items-center mt-6 md:mt-0">
+              <div className='flex flex-col'>
+                <h3 className="text-[1.25rem] mb-8">Terms & Policies</h3>
+                <ul className="space-y-2">
+                  {termsAndPolicies.map((link, index) => (
+                    <li key={index}>
+                      <a
+                        href={link.href}
+                        className="text-[#FFFFFFB3] text-[1.25rem] hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="">
+          <svg className='w-full mb-4' width="1639" height="2" viewBox="0 0 1639 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 1H1639" stroke="url(#paint0_linear_188_10549)" stroke-opacity="0.4" stroke-width="2"/>
+              <defs>
+              <linearGradient id="paint0_linear_188_10549" x1="0" y1="2.5" x2="1639" y2="2.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="white" stop-opacity="0.3"/>
+                <stop offset="0.5" stop-color="white" stop-opacity="0.8"/>
+                <stop offset="1" stop-color="white" stop-opacity="0.3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+            <span className="font-medium text-[2rem]">worknowledge</span>
+
+            <div className="flex flex-col md:flex-row gap-4">
+              <svg className='w-10 h-10' width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_188_10553)">
+                  <path d="M41.5078 21.0703C41.5078 32.396 32.3257 41.5781 21 41.5781C9.67419 41.5781 0.492188 32.396 0.492188 21.0703C0.492188 9.7445 9.67419 0.5625 21 0.5625C32.3257 0.5625 41.5078 9.7445 41.5078 21.0703Z" fill="white"/>
+                  <path d="M33.2527 22.7189V31.1743H28.3511V23.2864C28.3511 21.3051 27.6442 19.9521 25.8681 19.9521C24.5151 19.9521 23.71 20.8642 23.3548 21.746C23.2245 22.0602 23.1924 22.4975 23.1924 22.9403V31.1744H18.289C18.289 31.1744 18.3551 17.8137 18.289 16.4306H23.1924V18.5206C23.1835 18.5367 23.1692 18.5525 23.1602 18.5686H23.1924V18.5206C23.8439 17.5176 25.0059 16.0841 27.6102 16.0841C30.8358 16.0841 33.2527 18.1921 33.2527 22.7189ZM13.1626 9.32422C11.4846 9.32422 10.3887 10.4256 10.3887 11.8715C10.3887 13.2869 11.4525 14.4184 13.0983 14.4184H13.1287C14.8387 14.4184 15.9026 13.287 15.9026 11.8715C15.8704 10.4257 14.8387 9.32422 13.1626 9.32422ZM10.6796 31.1744H15.5794V16.4306H10.6796V31.1744Z" fill="#2E4156"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_188_10553">
+                    <rect width="42" height="42" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+              <svg className='w-10 h-10' width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_188_10558)">
+                  <path d="M20.9998 41.9996C32.5977 41.9996 41.9996 32.5977 41.9996 20.9998C41.9996 9.40193 32.5977 0 20.9998 0C9.40193 0 0 9.40193 0 20.9998C0 32.5977 9.40193 41.9996 20.9998 41.9996Z" fill="white"/>
+                  <path d="M33.8627 15.0921C32.9465 15.4981 31.9747 15.7642 30.9795 15.8816C32.0279 15.2547 32.8125 14.2679 33.187 13.1051C32.2017 13.6898 31.1237 14.1017 29.9995 14.3229C29.5297 13.8219 28.962 13.4227 28.3316 13.1501C27.7012 12.8775 27.0215 12.7374 26.3347 12.7383C23.5631 12.7383 21.3151 14.9862 21.3151 17.7578C21.3151 18.1513 21.3597 18.5342 21.4458 18.9018C17.2741 18.6926 13.5753 16.6943 11.0994 13.6565C10.6529 14.4226 10.4183 15.2937 10.4196 16.1804C10.4196 17.9214 11.3064 19.4585 12.6525 20.3584C11.8553 20.3338 11.0757 20.1182 10.3791 19.7299L10.3788 19.7935C10.3788 22.2256 12.1097 24.2542 14.4055 24.715C13.9747 24.8325 13.53 24.8918 13.0834 24.8913C12.7592 24.8913 12.4451 24.8602 12.1389 24.8018C12.7775 26.7956 14.6309 28.2469 16.8279 28.2877C15.0497 29.6833 12.8537 30.4401 10.5933 30.4364C10.189 30.4364 9.78842 30.4128 9.39648 30.366C11.6912 31.8414 14.3623 32.6244 17.0903 32.6214C26.3231 32.6214 31.3722 24.9729 31.3722 18.3392C31.3722 18.1217 31.3673 17.9049 31.3576 17.6901C32.3407 16.9802 33.1891 16.1004 33.8627 15.0921Z" fill="#2E4156"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_188_10558">
+                    <rect width="42" height="42" fill="white"/>
+                  </clipPath>
+                  </defs>
+              </svg>
+              <svg className='w-10 h-10' width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_188_10561)">
+                  <path d="M21 42C32.598 42 42 32.598 42 21C42 9.40202 32.598 0 21 0C9.40202 0 0 9.40202 0 21C0 32.598 9.40202 42 21 42Z" fill="white"/>
+                  <path d="M26.279 21.8236H22.5318V35.5516H16.8544V21.8236H14.1543V16.9991H16.8544V13.877C16.8544 11.6444 17.915 8.14844 22.5823 8.14844L26.7877 8.16603V12.8491H23.7364C23.2359 12.8491 22.5321 13.0991 22.5321 14.1642V17.0036H26.775L26.279 21.8236Z" fill="#2E4156"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_188_10561">
+                    <rect width="42" height="42" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <svg className='w-full mt-4' width="1639" height="2" viewBox="0 0 1639 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 1H1639" stroke="url(#paint0_linear_188_10549)" stroke-opacity="0.4" stroke-width="2"/>
+              <defs>
+              <linearGradient id="paint0_linear_188_10549" x1="0" y1="2.5" x2="1639" y2="2.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="white" stop-opacity="0.3"/>
+                <stop offset="0.5" stop-color="white" stop-opacity="0.8"/>
+                <stop offset="1" stop-color="white" stop-opacity="0.3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          {/* Copyright */}
+          <div className="mt-6 md:text-center">
+            <p className="text-[1.25rem] ">
+              © 2025 CompliancePro. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+
 
 function LandingPage() {
     return (
@@ -490,6 +993,10 @@ function LandingPage() {
             <TrustedBy />
             <HowItWorks />
             <DomainsSection />
+            <ConsultingAdvantage />
+            <ScalingCompliance />
+            <CTASection />
+            <Footer />
         </>
     )
 }
