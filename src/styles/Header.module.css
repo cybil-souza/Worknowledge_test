@@ -5,7 +5,12 @@
     transform: scaleX(-1);
     filter: FlipH;
     -ms-filter: "FlipH";
-    background-image: url('../assets/hero-img.png');
+    /* background-image: url('../assets/hero-img.png');
+    background: linear-gradient(238.83deg, rgba(0, 0, 0, 0.3) 54.48%, rgba(255, 255, 255, 0.3) 90.84%, rgba(0, 0, 0, 0.2) 98.91%); */
+    background: linear-gradient(238.83deg, rgba(0, 0, 0, 0.3) 54.48%, rgba(255, 255, 255, 0.3) 90.84%, rgba(0, 0, 0, 0.2) 98.91%), url('../assets/hero-img.png');
+    background-repeat: no-repeat;
+    background-size: cover; /* Optional: Adjusts image size */
+    background-position: center;
 }
 
 .trustedByContainer {
@@ -123,3 +128,15 @@
     max-width: 50%;
     margin-bottom: 2.5rem;
 }
+
+
+@media screen and (max-width: 768px) {
+    .trustedByContainer, .HowItWorksContainer, .domainsSection, .advantageSection, .complianceContainer, .ctaSection {
+        padding: 2.375rem 1rem;
+    }
+    .trustedCompanies {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+

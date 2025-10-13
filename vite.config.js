@@ -15,6 +15,9 @@ export default defineConfig({
   server: {
     allowedHosts: ["upward-emu-trivially.ngrok-free.app"],
   },
+  css: {
+    devSourcemap: true,
+  },
 })
 
 

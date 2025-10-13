@@ -177,7 +177,7 @@ const TrustedBy = () => {
       </h2>
 
       {/* Company names */}
-      <div className={` ${headerStyles.trustedCompanies} flex flex-wrap items-center justify-between tracking-wide`}>
+      <div className={` ${headerStyles.trustedCompanies} flex  items-center justify-between tracking-wide`}>
         <p className="hover:text-gray-700 transition-colors">Top Consulting Firm</p>
         <p className="hover:text-gray-700 transition-colors">Healthcare Partner</p>
         <p className="hover:text-gray-700 transition-colors">Financial Advisory Group</p>
@@ -193,19 +193,19 @@ const steps = [
     number: "01",
     title: "Deploy for Clients",
     description:
-      "Provide each client with their own secure, local-first installation of Workknowledge. All policy data stays on the client’s device, nothing ever leaves their environment.",
+      "Provide each client with their own secure, local-first installation of Worknowledge. All policy data stays on the client’s device, nothing ever leaves their environment.",
   },
   {
     number: "02",
     title: "Clients Scan and Assess",
     description:
-      "Your clients use Workknowledge to analyze their policies against preloaded federal and industry regulations. The system identifies gaps, outdated clauses, and generates citations automatically.",
+      "Your clients use Worknowledge to analyze their policies against preloaded federal and industry regulations. The system identifies gaps, outdated clauses, and generates citations automatically.",
   },
   {
     number: "03",
     title: "Generate Proof and Reports",
     description:
-      "Workknowledge creates audit-ready reports, redlines, and sign-off logs branded with your firm’s identity — helping clients stay compliant while strengthening your advisory relationship.",
+      "Worknowledge creates audit-ready reports, redlines, and sign-off logs branded with your firm’s identity — helping clients stay compliant while strengthening your advisory relationship.",
   },
 ];
 
@@ -242,14 +242,14 @@ const HowItWorks = () => {
 
         {/* Main title */}
         <h2 className={`${headerStyles.trustedHeading} text-left mb-7.5`}>
-          How Consulting Firms Deliver Workknowledge
+          How Consulting Firms Deliver Worknowledge
         </h2>
 
         {/* Image */}
         <div className="flex justify-center mb-7.5">
           <img
             src={howItWorks} 
-            alt="How Consulting Firms Deliver Workknowledge"
+            alt="How Consulting Firms Deliver Worknowledge"
             className="rounded-2xl shadow-md w-full object-cover object-bottom aspect-[1/.3152]"
           />
         </div>
@@ -463,7 +463,7 @@ const DomainsSection = () => {
 
         {/* Description Text */}
         <p className={`${headerStyles.domainsPgraph} mx-auto mb-12 leading-relaxed`}>
-          Workknowledge includes preconfigured regulatory libraries across 20+
+          Worknowledge includes preconfigured regulatory libraries across 20+
           domains—from aviation and healthcare to finance and energy—so
           consultants can serve multiple industries without rebuilding frameworks
           from scratch
@@ -500,7 +500,7 @@ const DomainsSection = () => {
 const advantages = [
   {
     title: "Sell Smarter",
-    description: "Bundle Workknowledge into advisory packages or compliance retainers.",
+    description: "Bundle Worknowledge into advisory packages or compliance retainers.",
     icon: <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="80" height="80" rx="40" fill="#F0F1F4"/>
                 <path d="M53.8 30.0332C53.75 29.9832 53.6999 29.9333 53.6333 29.8832C50.95 27.6832 47.9333 25.9332 44.65 24.6333L42.5666 23.8165C40.9333 23.1666 39.0833 23.1666 37.4666 23.8165L35.3333 24.6499C32.0666 25.9332 29.05 27.6999 26.35 29.8999C25.5333 30.5665 24.9 31.4165 24.4833 32.3665V32.3832C24.2833 32.7832 24.15 33.2166 24.05 33.6499C23.1 37.8333 23.1 42.2332 24.05 46.3499C24.3666 47.7999 25.2 49.1332 26.3667 50.1166C26.4166 50.1499 26.4667 50.1832 26.5333 50.2166C29.15 52.3499 32.1 54.0666 35.3167 55.3333L37.4334 56.1666C38.2667 56.4998 39.1333 56.6666 40 56.6666C40.8667 56.6666 41.7333 56.4998 42.5666 56.1832L44.7 55.3333C47.1 54.3832 49.35 53.1832 51.4166 51.7666C52.1167 51.2832 52.8 50.7665 53.4667 50.2333C53.5166 50.1999 53.5834 50.1499 53.6333 50.1166C54.8167 49.1332 55.65 47.7999 55.9667 46.3499C56.4333 44.2998 56.6667 42.1666 56.6667 39.9999C56.6667 37.8166 56.4333 35.6665 55.9667 33.6499C55.6667 32.2666 54.9 30.9832 53.8 30.0332ZM28.4834 32.4665C30.9 30.4832 33.6 28.9 36.55 27.7499L38.6834 26.9166C39.5167 26.5833 40.4833 26.5833 41.3333 26.9332L43.45 27.7499C43.5478 27.7988 43.661 27.832 43.7596 27.8801L32.0702 34.2516L32.0666 34.2499L28.4667 32.4832L28.4834 32.4665ZM38.3333 52.9333L36.5333 52.2332C33.5834 51.0666 30.8834 49.4832 28.5 47.5332C28.4667 47.4999 28.4333 47.4665 28.3834 47.4499C27.8333 46.9499 27.4499 46.3165 27.3 45.6166C26.55 42.3332 26.4833 38.8832 27.0833 35.5166L29.6167 36.7499L29.6208 36.7519V41.7081C29.6208 42.6285 30.3662 43.3747 31.2874 43.3747C32.2086 43.3747 32.9541 42.6285 32.9541 41.7081V38.4019L38.3333 41.0332V52.9333ZM39.9666 38.1166L35.7343 36.0504L47.448 29.6655L47.4499 29.6666C48.7166 30.3832 49.9167 31.1832 51.05 32.0832L39.9666 38.1166Z" fill="#2E4156"/>
@@ -663,7 +663,7 @@ const ScalingCompliance = () => {
 
             {/* Introductory Text */}
             <p className="text-xl text-gray-600 mb-8">
-              Whether you serve five clients or five hundred, Workknowledge helps 
+              Whether you serve five clients or five hundred, Worknowledge helps 
               your firm manage compliance workloads efficiently.
             </p>
 
