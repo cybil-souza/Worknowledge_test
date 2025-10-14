@@ -172,7 +172,13 @@ const Navbar = ({ user }) => {
               ))}
             </div>
             {/* Get Started Button */}
-            <button className={`invisible md:visible ${navStyles.getStartedBtn}`}>
+            <svg className='invisible md:hidden' width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="18" fill="#2E4156"/>
+              <path d="M10.8 12.6H25.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10.8 18H25.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10.8 23.4002H25.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <button className={`hidden md:block ${navStyles.getStartedBtn}`}>
               Get Started
             </button>
           </div>
@@ -582,8 +588,8 @@ const DomainCard = ({ title, regulations, Icon, hasLock = false }) => {
         </div>
 
         <div className='flex items-start flex-col'>
-          <h3 className="text-xl font-bold text-[#000000]">{title}</h3>
-          <p className="text-sm text-[#373737] mt-0.5">{regulations}</p>
+          <h3 className=" font-medium text-[1.75rem] text-[#000000]">{title}</h3>
+          <p className="text-[1.375rem] text-[#373737] mt-0.5">{regulations}</p>
         </div>
       </div>
     </div>
@@ -690,11 +696,13 @@ const DomainsSection = () => {
         {/* --- Button --- */}
         <div className="mt-12">
           <button
-            className="px-12 py-3 text-lg font-medium text-white rounded-4xl transition duration-300 shadow-xl"
+            className="px-12 py-3 text-white rounded-4xl transition duration-300 shadow-xl"
             style={{
               boxShadow: '0px 0px 20px 0px #DADDF380',
               backgroundColor: "#2E4156",
-              color: "#ffffff"
+              color: "#ffffff",
+              fontSize: "1.375rem",
+              fontWeight: "500",
             }}
           >
             View All Domain
@@ -789,12 +797,12 @@ const ConsultingAdvantage = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <h3 className="font-medium text-[1.75rem] text-[#000000] mb-2">
                 {advantage.title}
               </h3>
 
               {/* Description */}
-              <p className="text-gray-600">
+              <p className="text-[1.375rem] text-[#373737]">
                 {advantage.description}
               </p>
             </div>
@@ -821,12 +829,12 @@ const ScalingCompliance = () => {
       <div className="w-full">
         
         {/* Main Grid Container: 1 column on mobile, 2 columns on medium screens and up */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-30 items-center">
+        <div className={`${headerStyles.scalingComplianceContainer} grid grid-cols-1 lg:grid-cols-2 gap-30 items-center`}>
           
           {/* Left Column: Image */}
-          <div className="lg:order-1">
+          <div className="contents md:block order-1">
             {/* The custom CSS class applies the large, distinct rounded corners and shadow */}
-            <div className={headerStyles.imageContainer}>
+            <div className={`order-[0] ${headerStyles.imageContainer}`}>
               {/* Note: Replace 'your-image-url.jpg' with the actual path to your image */}
               <img
                 src={compilance} 
@@ -837,9 +845,9 @@ const ScalingCompliance = () => {
           </div>
 
           {/* Right Column: Content */}
-          <div className="lg:order-2">
-            
-           <div className="mb-7.5">
+          <div className="contents md:block lg:order-2">
+            <div className='contents md:block'>
+              <div className="md:mb-7.5 order-[-1]">
                 {/* Subtitle/Delineator */}
                 <div className="flex items-center justify-start gap-3 mb-2">
                     <span className="block w-6 h-[1.5px] ">
@@ -873,7 +881,7 @@ const ScalingCompliance = () => {
             </div>
 
             {/* Introductory Text */}
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-[#373737] mb-8 text-[1.625rem]">
               Whether you serve five clients or five hundred, Worknowledge helps 
               your firm manage compliance workloads efficiently.
             </p>
@@ -911,12 +919,13 @@ const ScalingCompliance = () => {
                         </svg>
                     } 
                   </div>
-                  <span className="text-lg text-gray-700">
+                  <span className="text-[1.5rem] text-[#373737]">
                     {feature}
                   </span>
                 </li>
               ))}
             </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -973,11 +982,13 @@ const CTASection = () => {
 
         {/* Download Button */}
        <button
-            className="px-12 py-3 text-lg font-medium text-white rounded-4xl transition duration-300 shadow-xl"
+            className="px-12 py-3 rounded-4xl transition duration-300 shadow-xl"
             style={{
               boxShadow: '0px 0px 20px 0px #DADDF380',
               backgroundColor: "#2E4156",
-              color: "#ffffff"
+              color: "#ffffff",
+              fontSize: "1.375rem",
+              fontWeight: "500",
             }}
           >
             Download for Window
