@@ -7,7 +7,25 @@
     border: 2px solid #2E4156;
     background-color: #FFFFFF;
     padding-left: 0px !important;
-} 
+}
+
+.navLinks.isActiveLink {
+  background-color: #2E4156;
+  border-radius: 10px;
+}
+
+.navLinks.isActiveLink > span {
+  color: #FFFFFF;
+}
+
+.navLinks.isActiveLink > svg > path{
+  fill: #FFFFFF;
+}
+
+.activeSidebarSVG {
+  position: absolute;
+  left: 0px;
+}
 
 .ContentContainer {
     width: 100%;
@@ -114,7 +132,17 @@
 
 
 @media screen and (max-width: 768px) {
-    .ContentContainer {
+  .NavRounder {
+    margin: 0px;
+    background-color: transparent;
+    border: unset;
+  }
+  
+  .ContentContainer {
         padding: 7.375rem 1rem;
+    }
+
+    .getStartedBtn {
+      margin-left: 1.25rem;
     }
 }
