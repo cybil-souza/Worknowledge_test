@@ -5,8 +5,13 @@
     -webkit-font-smoothing: antialiased; /* For WebKit browsers (Chrome, Safari) */
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+
+    scroll-margin-top: 50px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 
 @media (min-width: 1440px) and (max-width: 1919px) {

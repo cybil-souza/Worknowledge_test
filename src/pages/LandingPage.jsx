@@ -1,5 +1,5 @@
 
-import React, {useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import navStyles from '../styles/Navbar.module.css';
 import headerStyles from '../styles/Header.module.css'
 import heroImage from '../assets/hero-img.png';
@@ -65,12 +65,34 @@ import compilance from '../assets/compilance-img.png';
 // };
 
 const Navbar = ({ user }) => {
+
+  const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight / 3;
+
+      let current = "home";
+      navLinks.forEach((link) => {
+        const section = document.querySelector(link.href);
+        if (section && section.offsetTop <= scrollPosition) {
+          current = link.href.substring(1);
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const navLinks = [
-    { label: "Home", href: "#", icon: <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    { label: "Home", href: "#home", icon: <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M6.37363 18.0422V15.2393C6.37363 14.5238 6.95791 13.9438 7.67865 13.9438H10.3133C10.6594 13.9438 10.9914 14.0803 11.2361 14.3232C11.4808 14.5662 11.6183 14.8957 11.6183 15.2393V18.0422C11.6161 18.3397 11.7336 18.6257 11.9448 18.8368C12.1559 19.0479 12.4431 19.1666 12.7428 19.1666H14.5403C15.3798 19.1688 16.1856 18.8393 16.78 18.2507C17.3744 17.6622 17.7084 16.863 17.7084 16.0297V8.0446C17.7084 7.3714 17.4078 6.73283 16.8876 6.30093L10.7729 1.45286C9.70927 0.602828 8.18527 0.630273 7.15336 1.51804L1.17818 6.30093C0.633427 6.7201 0.307838 7.36056 0.291748 8.0446V16.0215C0.291748 17.7585 1.71018 19.1666 3.45991 19.1666H5.21635C5.83871 19.1666 6.3445 18.6682 6.34901 18.0504L6.37363 18.0422Z" fill="#2E4156"/>
       </svg> },
-    { label: "How It Works", href: "#", icon: 
+    { label: "How It Works", href: "#how-it-works", icon: 
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M16.1129 4.06221L14.2796 3.10012C12.6703 2.25558 11.8656 1.83331 11 1.83331C10.1344 1.83331 9.32976 2.25558 7.72045 3.10012L7.42554 3.25488L15.605 7.92884L19.287 6.08786C18.6946 5.41701 17.7389 4.91546 16.1129 4.06221Z" fill="#3C3C3C"/>
           <path d="M19.936 7.30066L16.2708 9.13325V11.9167C16.2708 12.2964 15.963 12.6042 15.5833 12.6042C15.2036 12.6042 14.8958 12.2964 14.8958 11.9167V9.82072L11.6875 11.4249V20.0787C12.3456 19.9148 13.0944 19.5218 14.2796 18.8998L16.1129 17.9378C18.0853 16.9027 19.0714 16.3852 19.619 15.4553C20.1667 14.5253 20.1667 13.368 20.1667 11.0536V10.9464C20.1667 9.21151 20.1667 8.12679 19.936 7.30066Z" fill="#3C3C3C"/>
@@ -78,7 +100,7 @@ const Navbar = ({ user }) => {
           <path d="M2.71313 6.08785L11.0001 10.2313L14.127 8.66788L5.98093 4.013L5.88718 4.0622C4.26126 4.91545 3.30549 5.417 2.71313 6.08785Z" fill="#3C3C3C"/>
         </svg>
     },
-    { label: "Compliances Domains", href: "#", icon: 
+    { label: "Compliances Domains", href: "#domains", icon: 
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M9.16186 1.85289C6.8716 1.75593 5.1022 2.01976 5.1022 2.01976C3.98492 2.09965 1.84376 2.72603 1.84378 6.38416C1.84379 10.0112 1.82009 14.4827 1.84378 16.2652C1.84378 17.3543 2.51809 19.8947 4.85207 20.0308C7.68901 20.1964 12.7991 20.2316 15.1437 20.0308C15.7713 19.9954 17.8608 19.5027 18.1253 17.2293C18.3993 14.8741 18.3447 13.2373 18.3447 12.8477" fill="#3C3C3C"/>
           <path d="M9.16186 1.85289C6.8716 1.75593 5.1022 2.01976 5.1022 2.01976C3.98492 2.09965 1.84376 2.72603 1.84378 6.38416C1.84379 10.0112 1.82009 14.4827 1.84378 16.2652C1.84378 17.3543 2.51809 19.8947 4.85207 20.0308C7.68901 20.1964 12.7991 20.2316 15.1437 20.0308C15.7713 19.9954 17.8608 19.5027 18.1253 17.2293C18.3993 14.8741 18.3447 13.2373 18.3447 12.8477" stroke="#3C3C3C" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round"/>
@@ -89,7 +111,7 @@ const Navbar = ({ user }) => {
           <path d="M6.39868 15.5977H13.732" stroke="white" stroke-width="1.375" stroke-linecap="round"/>
         </svg>
     },
-    { label: "Advantages", href: "#", icon: 
+    { label: "Advantages", href: "#advantages", icon: 
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6.6868 15.5833C3.23624 6.64581 8.12453 2.69269 11 1.83331C13.8755 2.69269 18.7638 6.64581 15.3132 15.5833C14.7922 15.2969 13.2 14.7239 11 14.7239C8.8 14.7239 7.20787 15.2969 6.6868 15.5833Z" fill="#3C3C3C" stroke="#3C3C3C" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M12.8334 8.25002C12.8334 7.2375 12.0126 6.41669 11.0001 6.41669C9.98753 6.41669 9.16675 7.2375 9.16675 8.25002C9.16675 9.26257 9.98753 10.0834 11.0001 10.0834C12.0126 10.0834 12.8334 9.26257 12.8334 8.25002Z" fill="white"/>
@@ -100,7 +122,7 @@ const Navbar = ({ user }) => {
           <path d="M8.70825 17.4167C8.70825 17.4167 9.0902 19.7084 10.9999 20.1667C12.9096 19.7084 13.2916 17.4167 13.2916 17.4167" stroke="#141B34" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
     },
-    { label: "Compliance Scale", href: "#", icon: 
+    { label: "Compliance Scale", href: "#compliance-scale", icon: 
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M11.0001 6.41667C12.0126 6.41667 12.8334 5.59586 12.8334 4.58333C12.8334 3.57081 12.0126 2.75 11.0001 2.75C9.98756 2.75 9.16675 3.57081 9.16675 4.58333C9.16675 5.59586 9.98756 6.41667 11.0001 6.41667Z" fill="#3C3C3C" stroke="#3C3C3C" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M9.16675 4.58331H3.66675M12.8334 4.58331H18.3334" stroke="#3C3C3C" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round"/>
@@ -165,7 +187,10 @@ const Navbar = ({ user }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`${navStyles.navLink}  ${link.label == "Home" ? navStyles.active : "" }`}
+                  className={`${navStyles.navLink} ${
+                    activeSection === link.href.substring(1) ? navStyles.active : ""
+                  }`}
+                  // className={`${navStyles.navLink}  ${link.label == "Home" ? navStyles.active : "" }`}
                 >
                   {link.label}
                 </a>
@@ -283,7 +308,7 @@ const Navbar = ({ user }) => {
 
 const Header = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section id='home' className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div 
         className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${headerStyles.headerBg}`}
@@ -428,7 +453,7 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className={headerStyles.HowItWorksContainer}>
+    <section id='how-it-works' className={headerStyles.HowItWorksContainer}>
       <div className="w-full">
         {/* Small subtitle */}
         <div className="flex items-center justify-start gap-3 mb-2">
@@ -644,7 +669,7 @@ const DomainsSection = () => {
   ];
 
   return (
-    <section className={headerStyles.domainsSection}>
+    <section id='domains' className={headerStyles.domainsSection}>
       <div className="w-full text-center">
         {/* 'Domains' Divider Text */}
         <div className="flex items-center justify-center gap-3 mb-2">
@@ -746,7 +771,7 @@ const advantages = [
 const ConsultingAdvantage = () => {
   return (
     // Outer container matching the background and padding shown in the image
-    <div className={headerStyles.advantageSection}> 
+    <div id='advantages' className={headerStyles.advantageSection}> 
       <div className="w-full">
         
         {/* Header Section */}
@@ -825,7 +850,7 @@ const features = [
 const ScalingCompliance = () => {
   return (
     // Outer container matching the background and padding shown
-    <div className={headerStyles.complianceContainer}>
+    <div id='compliance-scale' className={headerStyles.complianceContainer}>
       <div className="w-full">
         
         {/* Main Grid Container: 1 column on mobile, 2 columns on medium screens and up */}
