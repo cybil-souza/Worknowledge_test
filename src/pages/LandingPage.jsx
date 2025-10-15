@@ -255,18 +255,15 @@ const Navbar = ({ user }) => {
               {/* Navigation Links */}
               <div className="flex-1 overflow-y-auto pt-[8rem]">
                 {navLinks.map((link, index) => {
-                  const Icon = link.icon;
-                  const isActive = index === 0;
+                  const isActive = activeSection === link.href.substring(1);
                   
                   return (
-                    <div className='px-[1.25rem]'>
+                    <div key={index} className='px-[1.25rem]'>
                       <a
                         key={link.label}
                         href={link.href}
                         className={`flex items-center gap-4 px-6 py-4 transition-colors ${navStyles.navLinks} ${
-                          isActive
-                            ? `${navStyles.isActiveLink}`
-                            : "text-gray-700 hover:bg-gray-100"
+                          isActive ? navStyles.isActiveLink : ""
                         }`}
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
